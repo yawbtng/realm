@@ -16,7 +16,7 @@
     "name": "pane: md shows the rewrite in place, without reopening",
     "pass": true,
     "observed": {
-      "ms": 107,
+      "ms": 103,
       "saw": "Report v1marker-md-1Paragraph 1 of the r"
     }
   },
@@ -32,7 +32,7 @@
     "name": "pane: md shows the rewrite atomic rename, without reopening",
     "pass": true,
     "observed": {
-      "ms": 130,
+      "ms": 103,
       "saw": "Report v2marker-md-2Paragraph 1 of the r"
     }
   },
@@ -48,7 +48,7 @@
     "name": "pane: md shows the rewrite delete and recreate, without reopening",
     "pass": true,
     "observed": {
-      "ms": 105,
+      "ms": 104,
       "saw": "Report v3marker-md-3Paragraph 1 of the r"
     }
   },
@@ -69,7 +69,7 @@
     "name": "pane: code shows the rewrite in place, without reopening",
     "pass": true,
     "observed": {
-      "ms": 103,
+      "ms": 104,
       "saw": "// marker-code-1export const line51 = 51"
     }
   },
@@ -85,7 +85,7 @@
     "name": "pane: code shows the rewrite atomic rename, without reopening",
     "pass": true,
     "observed": {
-      "ms": 55,
+      "ms": 103,
       "saw": "// marker-code-2export const line51 = 51"
     }
   },
@@ -101,7 +101,7 @@
     "name": "pane: code shows the rewrite delete and recreate, without reopening",
     "pass": true,
     "observed": {
-      "ms": 53,
+      "ms": 104,
       "saw": "// marker-code-3export const line51 = 51"
     }
   },
@@ -130,7 +130,7 @@
     "name": "pane: picture shows the rewrite atomic rename, without reopening",
     "pass": true,
     "observed": {
-      "ms": 103,
+      "ms": 104,
       "saw": "960x900"
     }
   },
@@ -138,7 +138,7 @@
     "name": "pane: picture shows the rewrite delete and recreate, without reopening",
     "pass": true,
     "observed": {
-      "ms": 57,
+      "ms": 103,
       "saw": "1200x700"
     }
   },
@@ -151,7 +151,7 @@
     "name": "pane: pdf shows the rewrite in place, without reopening",
     "pass": true,
     "observed": {
-      "ms": 104,
+      "ms": 158,
       "saw": "marker-pdf-1"
     }
   },
@@ -159,7 +159,7 @@
     "name": "pane: pdf shows the rewrite atomic rename, without reopening",
     "pass": true,
     "observed": {
-      "ms": 104,
+      "ms": 106,
       "saw": "marker-pdf-2"
     }
   },
@@ -172,10 +172,63 @@
     }
   },
   {
+    "name": "pane: an edit in two places keeps the same line at the top, and the caret on its line",
+    "pass": true,
+    "observed": {
+      "ms": 104,
+      "before": {
+        "top": {
+          "text": "export const line52 = 52;",
+          "no": 55
+        },
+        "caret": "export const line52 = 52;"
+      },
+      "after": {
+        "top": {
+          "text": "export const line52 = 52;",
+          "no": 85
+        },
+        "caret": "export const line52 = 52;"
+      }
+    }
+  },
+  {
+    "name": "pane: a CRLF file shows the rewrite with no line added",
+    "pass": true,
+    "observed": {
+      "ms": 105,
+      "before": 10,
+      "after": 10
+    }
+  },
+  {
+    "name": "pane: the CRLF file is left as the agent wrote it",
+    "pass": true,
+    "observed": {
+      "crlf": true,
+      "same": true
+    }
+  },
+  {
+    "name": "the pane was put away and remounted",
+    "pass": true,
+    "observed": {
+      "how": "closed and reopened"
+    }
+  },
+  {
+    "name": "pane: after it comes back, it still shows an agent's rewrite",
+    "pass": true,
+    "observed": {
+      "ms": 105,
+      "saw": "// marker-code-5export const version = 5"
+    }
+  },
+  {
     "name": "pane: typing not yet saved stays, and the conflict bar asks",
     "pass": true,
     "observed": {
-      "ms": 54,
+      "ms": 104,
       "bar": true,
       "typed": true
     }
@@ -194,7 +247,7 @@
     "name": "viewer: md shows the rewrite in place, without reopening",
     "pass": true,
     "observed": {
-      "ms": 418,
+      "ms": 413,
       "saw": "HReport v1marker-md-1Paragraph 1 of the "
     }
   },
@@ -210,7 +263,7 @@
     "name": "viewer: md shows the rewrite atomic rename, without reopening",
     "pass": true,
     "observed": {
-      "ms": 632,
+      "ms": 671,
       "saw": "HReport v2marker-md-2Paragraph 1 of the "
     }
   },
@@ -226,7 +279,7 @@
     "name": "viewer: md shows the rewrite delete and recreate, without reopening",
     "pass": true,
     "observed": {
-      "ms": 628,
+      "ms": 624,
       "saw": "HReport v3marker-md-3Paragraph 1 of the "
     }
   },
@@ -247,8 +300,8 @@
     "name": "viewer: code shows the rewrite in place, without reopening",
     "pass": true,
     "observed": {
-      "ms": 416,
-      "saw": "// marker-code-1export const line24 = 24"
+      "ms": 413,
+      "saw": "// marker-code-1export const line51 = 51"
     }
   },
   {
@@ -263,8 +316,8 @@
     "name": "viewer: code shows the rewrite atomic rename, without reopening",
     "pass": true,
     "observed": {
-      "ms": 676,
-      "saw": "// marker-code-2export const line24 = 24"
+      "ms": 674,
+      "saw": "// marker-code-2export const line51 = 51"
     }
   },
   {
@@ -279,8 +332,8 @@
     "name": "viewer: code shows the rewrite delete and recreate, without reopening",
     "pass": true,
     "observed": {
-      "ms": 627,
-      "saw": "// marker-code-3export const line24 = 24"
+      "ms": 663,
+      "saw": "// marker-code-3export const line51 = 51"
     }
   },
   {
@@ -300,7 +353,7 @@
     "name": "viewer: picture shows the rewrite in place, without reopening",
     "pass": true,
     "observed": {
-      "ms": 982,
+      "ms": 930,
       "saw": "1100x760"
     }
   },
@@ -308,7 +361,7 @@
     "name": "viewer: picture shows the rewrite atomic rename, without reopening",
     "pass": true,
     "observed": {
-      "ms": 933,
+      "ms": 987,
       "saw": "960x900"
     }
   },
@@ -316,7 +369,7 @@
     "name": "viewer: picture shows the rewrite delete and recreate, without reopening",
     "pass": true,
     "observed": {
-      "ms": 933,
+      "ms": 883,
       "saw": "1200x700"
     }
   }
